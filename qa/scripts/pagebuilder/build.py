@@ -47,9 +47,15 @@ ICONS = {
 ICONIFY = json.load(open(f'{D}/icons/icons.json'))
 def topic_glyph(title):
     t = title.lower()
-    for keys, g in ((('link',), 'link-chain'), (('technical',), 'settings-1'), (('local', 'destination'), 'location'),
-                    (('conversion', 'tracking', 'measurement', 'reporting'), 'graph-up'),
-                    (('keyword', 'research', 'search demand'), 'search-akar'), (('content',), 'file-content')):
+    for keys, g in ((('link',), 'link-chain'), (('technical',), 'settings-1'),
+                    (('reporting', 'tracking', 'measurement', 'conversion', 'roadmap'), 'graph-up'),
+                    (('keyword', 'research', 'search demand', 'search strategy', 'market demand', 'competitor'), 'search-akar'),
+                    (('local', 'destination'), 'location'),
+                    (('retrofit', 'maintenance', 'servicing', 'parts', 'modernisation', 'repair'), 'baseline-handyman'),
+                    (('catalogue', 'product', 'equipment'), 'shipping-box-01'),
+                    (('case stud', 'project'), 'file-report'),
+                    (('content', 'guide', 'comparison'), 'file-content'),
+                    (('solution', 'integration'), 'layers')):
         if any(k in t for k in keys): return g
     return 'multiple-pages'
 
@@ -118,10 +124,21 @@ cta = sec[9]; b = R(10); setT(cta, '9209c3a', b[0]['text']); setT(cta, '9d972da'
 pr = copy.deepcopy(AI[11]); b = R(11)
 setT(pr, '0d4d9ad', b[0]['text'])
 lab = find(pr, 'dd4a97c'); hdr = parent_of(pr, 'dd4a97c')
-sub = clone_of(pr, '8c80e95', '<strong>%s</strong>' % b[1]['text'])
+STEP_IDS = ('563794a', '3ac0b29', '814bbeb', '965dc59', '019a0b5', '1f44dd8')
+if b[0]['text'].lower().startswith('how our seo process'):   # standard 6-step process
+    sub = clone_of(pr, '8c80e95', '<strong>%s</strong>' % b[1]['text'])
+    steps = [(b[i], b[i + 1]) for i in range(2, 14, 2)]
+else:   # industry section in the process design: heading + intro + titled points (2-column grid)
+    sub = clone_of(pr, '8c80e95', b[1]['html'])
+    steps = [(b[i], b[i + 1]) for i in range(2, len(b) - 1, 2)]
+    for cid in STEP_IDS[len(steps):]: remove(pr, cid)
+    g = find(pr, '2a88536')['settings']; nrows = (len(steps) + 1) // 2
+    g['grid_columns_grid'] = {'unit': 'fr', 'size': 2, 'sizes': []}
+    g['grid_rows_grid'] = {'unit': 'fr', 'size': nrows, 'sizes': []}
+    g['grid_rows_grid_tablet'] = {'unit': 'fr', 'size': nrows, 'sizes': []}
+    g['grid_rows_grid_mobile'] = {'unit': 'fr', 'size': len(steps), 'sizes': []}
 hdr['elements'] = [find(pr, '0d4d9ad'), sub]
-steps = [(b[i], b[i + 1]) for i in range(2, 14, 2)]
-for cid, (t, d), n in zip(('563794a', '3ac0b29', '814bbeb', '965dc59', '019a0b5', '1f44dd8'), steps, range(1, 7)):
+for cid, (t, d), n in zip(STEP_IDS, steps, range(1, 7)):
     c = find(pr, cid); hs = [x for x in c['elements'] if x.get('widgetType') == 'heading']
     hs[0]['settings']['title'] = '%02d' % n
     hs[1]['settings']['title'] = re.sub(r'^Step\s*\d+:\s*', '', t['text'])
