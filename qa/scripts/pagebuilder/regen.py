@@ -19,16 +19,18 @@ for typ in ('pages', 'posts', 'categories'):
         links += [x['link'] for x in r if 'zz-preview' not in x['link']]
         if len(r) < 100: break
         pg += 1
+import sys
+CHECK_ONLY = 'check' in sys.argv
 links = sorted(set(links)); ns = int(time.time())
 print('urls:', len(links))
 def render(u): return get(u + ('&' if '?' in u else '?') + f'regen={ns}')[0]
-with cf.ThreadPoolExecutor(6) as ex: codes = list(ex.map(render, links))
-print('rendered fresh:', sum(1 for c in codes if c == 200), '| non-200:', [(u, c) for u, c in zip(links, codes) if c != 200][:10])
+codes = [] if CHECK_ONLY else list(cf.ThreadPoolExecutor(3).map(render, links))
+if not CHECK_ONLY: print('rendered fresh:', sum(1 for c in codes if c == 200), '| non-200:', [(u, c) for u, c in zip(links, codes) if c != 200][:10])
 css = set()
 def refs(u):
     c, h = get(u)
     return re.findall(r'https://marketixdigital\.com\.au/wp-content/uploads/elementor/css/[^"\'?]+\.css', h)
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(3) as ex:
     for r in ex.map(refs, links): css.update(r)
 with cf.ThreadPoolExecutor(8) as ex: st = dict(zip(sorted(css), ex.map(lambda u: get(u, 30)[0], sorted(css))))
 missing = [u for u, c in st.items() if c != 200]

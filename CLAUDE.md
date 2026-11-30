@@ -87,6 +87,12 @@ Follow these rules on every page you build or edit.
   "Areas Map Pins", ID 2319, uses the `mx-area-btns` / `mx-area-map` / `mx-pin` classes). Embed with a Template widget inside
   the page's own section (the section keeps its background/padding); keep pin titles equal to the city names.
 - Client logo grids must match "Featured In The Media": 6 columns, white bordered cells ~102px tall.
+- **Featured In The Media** (template **1184**) is the only copy of the media logo grid – the homepage uses it too (its old
+  page-local copy was replaced Nov 30). 17 logos (Nov 30 added ABC News, PPC Land, MHD Supply Chain News, Supply Chain Channel,
+  Forklift Revolution – media 3702–3706, each linked to its article, alt text set). The grid has a fixed `max-width:1180px`
+  (centred, `/*mx-width*/` custom CSS) so it is the same width on every page whatever the wrapping section's width.
+  New logos: square transparent WebP (~600px), logo ~85% wide, added as a copy of the last image cell. Adding a row changes
+  the section's mobile height on ~70 pages – update their `/*mx-cis*/` value (scripts in `qa/scripts/media-logos/`).
 - "Book A Strategy Call" buttons link to `/request-an-investment-briefing/`.
 
 ## Working safely
