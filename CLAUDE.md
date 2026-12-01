@@ -217,7 +217,9 @@ Follow these rules on every page you build or edit.
 - **Shoaib Mughal** page 3737 (`/about/shoaib-mughal/`, child of About 1591, Dec 1): built from its doc with
   `qa/scripts/pagebuilder/shoaib_build.py` – navy hero with his photo (media 3731) + intro, white video (zpsyhZISbvo) + bio,
   reviews (light blue), CTA, Sydney case studies, Featured In The Media, contact ("Contact Me", form 1178, anchor `#contact`).
-  The path was in Rank Math redirect 11 (old-site rule) – new pattern in `qa/rankmath-rule11-oldsite-pattern.txt`.
+  The path was in Rank Math redirect 11 (old-site rule) – new pattern in `qa/rankmath-rule11-oldsite-pattern.txt` – **and** in the
+  live `.htaccess` (`RewriteRule ^about/shoaib-mughal/?$ /about/`, removed from `qa/htaccess-production.txt`). When rebuilding
+  an old-site page, check both Rank Math and the `.htaccess` "Marketix extra redirects" block – `.htaccess` runs first.
 - **City pages** Adelaide 3475, Brisbane 3476, Canberra 3477, Darwin 3478, Gold Coast 3479, Melbourne 3480, Perth 3481 (Nov 2026):
   duplicates of SEO Agency Sydney (1295) with "Sydney" → city in all text + Rank Math meta (`scratchpad/cities/make_cities.py`).
   Deliberately still "Sydney": the award names in the FAQ ("Clutch Leader … in Sydney", "Leading SEO Agency of the Year in

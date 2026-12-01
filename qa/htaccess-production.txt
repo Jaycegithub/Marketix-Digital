@@ -12,7 +12,6 @@ RewriteRule ^cool_shade_pro_customer_field_test_report/cool_shade_pro_customer_r
 RewriteRule ^(seo-for-tradies|seo-for-tradies-ga)/?$ /seo-agency-sydney/ [R=301,L]
 RewriteRule ^(seo-guide-for-tradies)/?$ /insights/ [R=301,L]
 RewriteRule ^(websites-for-tradies)/?$ / [R=301,L]
-RewriteRule ^about/shoaib-mughal/?$ /about/ [R=301,L]
 RewriteRule ^(adwords-experts-sydney|online-marketing-for-tradies-google-adwords-for-tradies)/?$ /adwords/ [R=301,L]
 RewriteRule ^enterprise-seo-agency-sydney-ga/?$ /enterprise-seo/ [R=301,L]
 RewriteRule ^(seo-agency-landing-page|seo-agency-central-coast|seo-agency-wollongong|marketing-for-tradies)/?$ /seo-agency-sydney/ [R=301,L]
