@@ -42,33 +42,23 @@ right['elements'] = [{'id': nid(), 'elType': 'widget', 'widgetType': 'image', 'e
     'image_size': 'full', 'width': {'unit': '%', 'size': 100, 'sizes': []},
     'image_border_radius': {'unit': 'px', 'top': '16', 'right': '16', 'bottom': '16', 'left': '16', 'isLinked': True}}}]
 hero['elements'] = [right, txt]
+txt['settings']['flex_justify_content'] = 'center'          # centre the intro vertically against the photo
+hero['settings']['flex_align_items'] = 'stretch'
 
-# ---------- video + bio
-vs = copy.deepcopy(TY[3]); vs['settings']['_title'] = 'Founder Video and Bio'
-video = [e for e in vs['elements'] if e.get('widgetType') == 'video'][0]
-video['settings']['youtube_url'] = 'https://www.youtube.com/watch?v=zpsyhZISbvo'
-ptmpl = [e for e in vs['elements'] if e.get('widgetType') == 'heading'][1]
-bio = [clone(ptmpl, x['html']) for x in rows[2][0] if x['t'] == 'p']
-for p in bio: p['settings']['align'] = 'left'; [p['settings'].pop(k, None) for k in ('_padding', '_padding_tablet', '_padding_mobile')]
-for k in ('_padding', '_padding_tablet', '_padding_mobile'): video['settings'].pop(k, None)
-col = lambda els: {'id': nid(), 'elType': 'container', 'isInner': True, 'elements': els, 'settings': {
-    'content_width': 'full', 'flex_direction': 'column', 'width': {'unit': '%', 'size': 50, 'sizes': []},
-    'width_tablet': {'unit': '%', 'size': 100, 'sizes': []}, 'flex_justify_content': 'center'}}
-vs['settings'].update({'flex_direction': 'row', 'flex_direction_tablet': 'column', 'flex_align_items': 'center',
-                       'flex_gap': {'column': '40', 'row': '24', 'isLinked': False, 'unit': 'px', 'size': 40}})
-vs['elements'] = [col([video]), col(bio)]
-for k in [k for k in vs['settings'] if k.startswith('background_') or k.startswith('background_overlay')]: vs['settings'].pop(k)
-vs['settings']['css_classes'] = ''
-for k in [k for k in vs['settings'] if k.startswith('padding_')]: vs['settings'].pop(k)   # standard: 100px 10px (mobile 40px 10px)
-vs['settings']['padding'] = {'unit': 'px', 'top': '100', 'right': '10', 'bottom': '100', 'left': '10', 'isLinked': False}
-vs['settings']['padding_mobile'] = {'unit': 'px', 'top': '40', 'right': '10', 'bottom': '40', 'left': '10', 'isLinked': False}
-bg(vs, WHITE)
-for p_ in bio:
-    p_['settings'].setdefault('__globals__', {}).update({'title_color': 'globals/colors?id=text', 'typography_typography': 'globals/typography?id=text'})
-    p_['settings'].pop('title_color', None)
+# ---------- video + bio: same design as "Founder Video Section - Light" (2235): light blue section, white bordered panel,
+# text left / framed video right. Bio paragraphs use the template's body-text style; no heading (the doc has none).
+FV = json.load(open(f'{D}/src_2235_data.json'))
+vs = copy.deepcopy(FV[0]); vs['settings']['_title'] = 'Founder Video and Bio'
+tcol, vcol = find(vs, 'e98def3'), find(vs, '232c9ad1')
+body = find(vs, '38b6dd72')
+bio = [clone(body, x['html']) for x in rows[2][0] if x['t'] == 'p']
+tcol['elements'] = bio
+tcol['settings']['width'] = {'unit': '%', 'size': 55, 'sizes': []}
+vcol['settings']['width'] = {'unit': '%', 'size': 45, 'sizes': []}
+find(vs, '7e4f02b1')['settings']['youtube_url'] = 'https://www.youtube.com/watch?v=zpsyhZISbvo'
 
 # ---------- reviews (light blue), "Let's Talk" -> the contact section on this page
-rv = copy.deepcopy([s for s in RV if 'What Sydney Businesses Say' in json.dumps(s)][0]); bg(rv, LIGHT)
+rv = copy.deepcopy([s for s in RV if 'What Sydney Businesses Say' in json.dumps(s)][0]); bg(rv, WHITE)
 def fixbtn(e):
     if e.get('widgetType') == 'button' and 'Let' in str(e['settings'].get('text', '')):
         e['settings']['link'] = {'url': '#contact', 'is_external': '', 'nofollow': '', 'custom_attributes': ''}
@@ -76,7 +66,7 @@ def fixbtn(e):
 fixbtn(rv)
 
 # ---------- CTA
-cta = copy.deepcopy(SH[9]); b = rows[4][0]
+cta = copy.deepcopy(SH[9]); bg(cta, LIGHT); b = rows[4][0]
 find(cta, '9209c3a')['settings']['title'] = b[0]['text']; find(cta, '9d972da')['settings']['title'] = b[1]['html']
 
 # ---------- case studies (navy) + featured in the media (light blue)
