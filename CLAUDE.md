@@ -214,6 +214,10 @@ Follow these rules on every page you build or edit.
   6-step process with an industry section (heading, intro, 4 points): `build.py` renders it in the process-card design as a 2×2 grid. **Builder scripts are kept in
   `qa/scripts/pagebuilder/`** (README has the steps) – the scratchpad is wiped when the session environment resets.
   Known on all these pages: axe `scrollable-region-focusable` on the mobile swipe row of the 3 "Expertise" cards.
+- **SEO Agency** page 3747 (`/seo-agency/`, Dec 2): standard service layout via `build.py`. Its doc has no process or My Journey
+  section (row 11 = "Why Choose…") – `build.py` detects this (`NOPROC`), skips both and re-alternates backgrounds (CTA light,
+  Why white, FAQ light). 12 service cards with named icons (`SERVICE_GLYPH`), two services intro paragraphs (2nd links to the
+  SEO ROI calculator), FAQ heading taken from the doc. Inline links in paragraph-style headings get `/*mx-link*/` underline CSS.
 - **Shoaib Mughal** page 3737 (`/about/shoaib-mughal/`, child of About 1591, Dec 1): built from its doc with
   `qa/scripts/pagebuilder/shoaib_build.py` – navy hero with his photo (media 3731) + intro (vertically centred), bio + video in
   the "Founder Video Section - Light" design (light blue section, white bordered panel; the client rejected a custom gradient

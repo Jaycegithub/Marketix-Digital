@@ -45,8 +45,13 @@ ICONS = {
  'content': ['file-search', 'keyword-search', 'compass', 'copy-text', 'refresh', 'sitemap', 'graph-up'],
 }.get(name, [])
 ICONIFY = json.load(open(f'{D}/icons/icons.json'))
+SERVICE_GLYPH = {'local seo': 'location', 'b2b seo': 'hand-shake', 'ecommerce seo': 'cart', 'technical seo': 'settings-1',
+                 'enterprise seo': 'enterprise', 'traffic loss seo': 'graph-down', 'website migration': 'database-migration',
+                 'saas seo': 'software', 'international seo': 'globe', 'ai seo': 'data-analyze-and-process',
+                 'link building': 'link-chain', 'content writing': 'file-content'}
 def topic_glyph(title):
     t = title.lower()
+    if t.strip() in SERVICE_GLYPH: return SERVICE_GLYPH[t.strip()]
     for keys, g in ((('link',), 'link-chain'), (('technical',), 'settings-1'),
                     (('reporting', 'tracking', 'measurement', 'conversion', 'roadmap'), 'graph-up'),
                     (('keyword', 'research', 'search demand', 'search strategy', 'market demand', 'competitor'), 'search-akar'),
@@ -59,6 +64,11 @@ def topic_glyph(title):
         if any(k in t for k in keys): return g
     return 'multiple-pages'
 
+# Docs without the process + My Journey sections (e.g. SEO Agency): row 11 is already "Why Choose…".
+pr = jy = None
+NOPROC = bool(rows[11] and rows[11][0] and rows[11][0][0]['text'].lower().startswith('why choose'))
+if NOPROC:
+    rows.insert(11, [[]]); rows.insert(13, [[]])   # keep the standard row numbers for the sections that follow
 R = lambda r, c=0: rows[r][c] if c < len(rows[r]) else []
 sec = {i: copy.deepcopy(s) for i, s in enumerate(SH)}
 
@@ -93,9 +103,13 @@ for wid, (t, d) in zip(('caf7b1b', 'f444a94', '41e9057'), [(b[1], b[2]), (b[3], 
 # ---------- services
 sv = sec[7]; b = R(8); remove(sv, 'da7cd59'); remove(sv, '1f42297')
 setT(sv, '2f74151', b[0]['text']); setT(sv, '495a9fc', b[1]['html'])
+n_intro = 1
+while 1 + n_intro < len(b) and not b[1 + n_intro]['bold'] and 'iconify.design' not in b[1 + n_intro]['text']: n_intro += 1
+scol = parent_of(sv, '495a9fc'); k = [c['id'] for c in scol['elements']].index('495a9fc')
+for j, x in enumerate(b[2:1 + n_intro]): scol['elements'].insert(k + 1 + j, clone_of(sv, '495a9fc', x['html']))
 grid = find(sv, 'd074d17'); card_t = find(sv, '91c43b0')
 pairs, icon_specs, pend = [], [], None
-rest = b[2:]; i = 0
+rest = b[1 + n_intro:]; i = 0
 while i < len(rest):
     x = rest[i]
     if 'iconify.design' in x['text']: pend = '/'.join(x['text'].rstrip('/').split('/')[-2:]); i += 1; continue
@@ -121,29 +135,30 @@ grid['elements'] = cards
 cta = sec[9]; b = R(10); setT(cta, '9209c3a', b[0]['text']); setT(cta, '9d972da', b[1]['html'])
 
 # ---------- process (from AI SEO page)
-pr = copy.deepcopy(AI[11]); b = R(11)
-setT(pr, '0d4d9ad', b[0]['text'])
-lab = find(pr, 'dd4a97c'); hdr = parent_of(pr, 'dd4a97c')
-STEP_IDS = ('563794a', '3ac0b29', '814bbeb', '965dc59', '019a0b5', '1f44dd8')
-if b[0]['text'].lower().startswith('how our seo process'):   # standard 6-step process
-    sub = clone_of(pr, '8c80e95', '<strong>%s</strong>' % b[1]['text'])
-    steps = [(b[i], b[i + 1]) for i in range(2, 14, 2)]
-else:   # industry section in the process design: heading + intro + titled points (2-column grid)
-    sub = clone_of(pr, '8c80e95', b[1]['html'])
-    steps = [(b[i], b[i + 1]) for i in range(2, len(b) - 1, 2)]
-    for cid in STEP_IDS[len(steps):]: remove(pr, cid)
-    g = find(pr, '2a88536')['settings']; nrows = (len(steps) + 1) // 2
-    g['grid_columns_grid'] = {'unit': 'fr', 'size': 2, 'sizes': []}
-    g['grid_rows_grid'] = {'unit': 'fr', 'size': nrows, 'sizes': []}
-    g['grid_rows_grid_tablet'] = {'unit': 'fr', 'size': nrows, 'sizes': []}
-    g['grid_rows_grid_mobile'] = {'unit': 'fr', 'size': len(steps), 'sizes': []}
-hdr['elements'] = [find(pr, '0d4d9ad'), sub]
-for cid, (t, d), n in zip(STEP_IDS, steps, range(1, 7)):
-    c = find(pr, cid); hs = [x for x in c['elements'] if x.get('widgetType') == 'heading']
-    hs[0]['settings']['title'] = '%02d' % n
-    hs[1]['settings']['title'] = re.sub(r'^Step\s*\d+:\s*', '', t['text'])
-    hs[2]['settings']['title'] = d['html']
-pr['settings']['_title'] = 'Process'
+if not NOPROC:
+    pr = copy.deepcopy(AI[11]); b = R(11)
+    setT(pr, '0d4d9ad', b[0]['text'])
+    lab = find(pr, 'dd4a97c'); hdr = parent_of(pr, 'dd4a97c')
+    STEP_IDS = ('563794a', '3ac0b29', '814bbeb', '965dc59', '019a0b5', '1f44dd8')
+    if b[0]['text'].lower().startswith('how our seo process'):   # standard 6-step process
+        sub = clone_of(pr, '8c80e95', '<strong>%s</strong>' % b[1]['text'])
+        steps = [(b[i], b[i + 1]) for i in range(2, 14, 2)]
+    else:   # industry section in the process design: heading + intro + titled points (2-column grid)
+        sub = clone_of(pr, '8c80e95', b[1]['html'])
+        steps = [(b[i], b[i + 1]) for i in range(2, len(b) - 1, 2)]
+        for cid in STEP_IDS[len(steps):]: remove(pr, cid)
+        g = find(pr, '2a88536')['settings']; nrows = (len(steps) + 1) // 2
+        g['grid_columns_grid'] = {'unit': 'fr', 'size': 2, 'sizes': []}
+        g['grid_rows_grid'] = {'unit': 'fr', 'size': nrows, 'sizes': []}
+        g['grid_rows_grid_tablet'] = {'unit': 'fr', 'size': nrows, 'sizes': []}
+        g['grid_rows_grid_mobile'] = {'unit': 'fr', 'size': len(steps), 'sizes': []}
+    hdr['elements'] = [find(pr, '0d4d9ad'), sub]
+    for cid, (t, d), n in zip(STEP_IDS, steps, range(1, 7)):
+        c = find(pr, cid); hs = [x for x in c['elements'] if x.get('widgetType') == 'heading']
+        hs[0]['settings']['title'] = '%02d' % n
+        hs[1]['settings']['title'] = re.sub(r'^Step\s*\d+:\s*', '', t['text'])
+        hs[2]['settings']['title'] = d['html']
+    pr['settings']['_title'] = 'Process'
 
 # ---------- why choose
 wy = sec[10]; b = R(12); b2 = R(12, 1)
@@ -165,11 +180,13 @@ for wid, x in zip(apart_ids, items):
     setT(wy, wid, h, 'title_text')
 
 # ---------- my journey
-jy = sec[11]; b = R(13); colj = find(jy, 'b16729a')
-colj['elements'] = [find(jy, '34e7914'), find(jy, '8558baa')] + [clone_of(jy, 'dc3ea5e', x['html']) for x in b[2:]]
+if not NOPROC:
+    jy = sec[11]; b = R(13); colj = find(jy, 'b16729a')
+    colj['elements'] = [find(jy, '34e7914'), find(jy, '8558baa')] + [clone_of(jy, 'dc3ea5e', x['html']) for x in b[2:]]
 
 # ---------- FAQ
 fq = sec[12]; b = R(14); setT(fq, 'a163f8d', b[1]['html'])
+setT(fq, 'daa9c43', b[0]['text'])   # doc's FAQ heading (most docs: 'Frequently Asked Questions')
 acc = find(fq, 'eb73a4b'); it_t = acc['settings']['items'][0]; el_t = acc['elements'][0]
 qa = []
 for x in b[2:]:
@@ -200,6 +217,11 @@ if len(paras) > 1: setT(ct, '3e84537', paras[1]['html'])
 else: remove(ct, '3e84537')
 
 order = [sec[0], sec[1], sec[2], cs, sec[4], sec[5], bk, sv, sec[8], cta, pr, wy, jy, fq, sec[13], sec[14], ct]
+if NOPROC:
+    order = [s for s in order if s is not pr and s is not jy]
+    # re-alternate backgrounds: navy SI -> light CTA -> white Why -> light FAQ -> white Clients
+    for s_, g_ in ((cta, 'globals/colors?id=5f84db0'), (wy, 'globals/colors?id=647368d'), (fq, 'globals/colors?id=5f84db0')):
+        s_['settings']['background_background'] = 'classic'; s_['settings'].setdefault('__globals__', {})['background_color'] = g_
 CIS = json.load(open(f'{D}/heights_{name}.json')) if os.path.exists(f'{D}/heights_{name}.json') else {}
 for k_, s in enumerate(order):
     reid(s)
@@ -209,5 +231,12 @@ for k_, s in enumerate(order):
         css = (css + '\n' if css else '') + '/*mx-cis*/@media (max-width:767px){selector{contain-intrinsic-size:auto %dpx}}/*mx-cis*/' % CIS[str(k_)]
     s['settings']['custom_css'] = css
     s['settings']['css_classes'] = ' '.join(c for c in (s['settings'].get('css_classes') or '').split() if c != 'mx-no-cv')
+# inline links inside paragraph-style headings: underline them (site rule; 2915 only covers text editors / icon boxes)
+def _ulink(e):
+    s_ = e.get('settings', {})
+    if e.get('widgetType') == 'heading' and '<a ' in str(s_.get('title', '')) and '/*mx-link*/' not in (s_.get('custom_css') or ''):
+        s_['custom_css'] = ((s_.get('custom_css') or '') + '/*mx-link*/selector a{color:#3962DE;text-decoration:underline;text-underline-offset:3px}').strip()
+    for c_ in e.get('elements', []): _ulink(c_)
+for s in order: _ulink(s)
 json.dump(order, open(f'{D}/out_{name}.json', 'w'))
 print(name, 'sections', len(order), 'services', len(cards), 'faq', len(qa), 'hero bullets', len(bul), 'cis', len(CIS))
