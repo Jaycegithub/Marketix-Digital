@@ -109,6 +109,9 @@ Follow these rules on every page you build or edit.
 - **2911** site-wide schema (Corporation + LocalBusiness; the FAQPage block was removed Dec 4, copy in `qa/schema-sitewide-2911.html`)
   and **2912** homepage schema. Schema logo = `/wp-content/uploads/2026/09/marketix-digital-logo.svg` (same as Rank Math's
   Organization/publisher logo); the old `marketix-schema-logo.png` is no longer used in any schema.
+- **Speed (Dec 4):** WPCode PHP snippets move jQuery to the footer (group 1, skipped in admin/Elementor preview) and make the
+  single-post featured image `loading=eager`; Rank Math llms.txt module on; `.htaccess` returns a static 404 for
+  `/.well-known/(ard|ai-catalog).json`. Lighthouse 13 (with the Agentic Browsing category) is the reference.
 - **2914** homepage hero image preload (update it if the hero image changes). **2915** accessibility fixes (tap targets,
   loop list roles, menu-icon label, screen-reader text on "Read More").
 - Elementor performance settings on: local Google Fonts, optimized image loading, lazy-load background images.
@@ -151,7 +154,11 @@ Follow these rules on every page you build or edit.
   purges just the item + homepage (+ /insights/ and its categories for posts) on page/post saves, and the **whole** cache only
   for site-wide changes (elementor_library, elementor_snippet, wpcode, menus, Customizer, terms, Elementor CSS regeneration).
   A full purge makes WP-Optimize re-preload every page within ~1 min – that burst plus other traffic hit InMotion's process
-  limit once (508, Nov 27), so avoid unnecessary full purges. Cloudflare serves HTML uncached (`cf-cache-status: DYNAMIC`).
+  limit once (508, Nov 27), so avoid unnecessary full purges. **Cloudflare now caches HTML at the edge** (Dec 4, free Cache Rule
+  "Cache HTML pages", Edge TTL 2h, excludes wp-admin/login/json/cron/xmlrpc, logged-in/postpass/comment cookies, preview,
+  elementor and search queries) plus a rule "Cache robots and llms" (`/robots.txt`, `/llms.txt`, 1 day). **After site changes,
+  purge Cloudflare (Caching → Configuration → Purge Everything)** or visitors see old HTML for up to 2h. Requests from this
+  session carry the proxy's Authorization header, so they always show `cf-cache-status: BYPASS` – verify HIT in a normal browser.
   InMotion ModSecurity blocks WPCode saves containing `$GLOBALS`/`is_callable(array(…))` – keep snippets plain.
 - **Server load (InMotion shared limits):** never run two crawlers at once (Screaming Frog + scripts) or crawl right after a
   full cache purge – Dec 4 a Screaming Frog crawl + an audit script + WP-Optimize's re-preload pushed cached pages to 2–7s,
