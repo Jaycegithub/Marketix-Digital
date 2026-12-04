@@ -25,10 +25,8 @@ RewriteEngine On
 
 
 # Existing specific redirects
-RewriteRule ^seo-agency-sydney-old/?$ https://marketix.info/seo-agency-sydney/ [R=301,L]
 
 
-RewriteRule ^blog/seo-statistics-australia-2020/?$ https://marketix.info/blog/local-seo-statistics-101/ [R=301,L]
 
 
 # Redirect old blog structure to Insights

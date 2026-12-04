@@ -194,7 +194,11 @@ Follow these rules on every page you build or edit.
   the `/+61280338464` link artifact → `/`, the old `/mt-content/…pallet_racking…pdf` and `/Terms of Service.pdf` → new PDFs.
   Targets are relative so the block works on dev and production. Don't duplicate these in Rank Math.
 - Rank Math → Redirections keeps `/insights/seo-statistics-australia-2020/` → `/insights/local-seo-statistics-101/`, the
-  7 Killer Ways PDF 301, and the temporary rules below.
+  7 Killer Ways PDF 301, and the temporary rules below. Dec 4: the two old marketix.info redirects moved from .htaccess to
+  Rank Math (exact 301s: `seo-agency-sydney-old/` → `/seo-agency-sydney/`, `blog/seo-statistics-australia-2020/` →
+  `/insights/local-seo-statistics-101/`); new regex 301s send 12 unmigrated old articles → `/insights/` and 4 old landing
+  pages → `/`; rule 10 also covers 32 more unbuilt industry pages (current pattern in `qa/rankmath-rule10-industries-pattern.txt`).
+  Rule 11 (old pages → old.marketixdigital.com.au) is shadowed by .htaccess 301s for all its paths, and its targets 404.
   Temporary **302 regex rules** for pages not yet rebuilt: the tracker's unbuilt
   service + city pages (11) → homepage; unbuilt industry pages (51, incl. eCommerce Brisbane/Melbourne, Fashion SEO) →
   `/industries/`; 19 other old pages (tradies, ad landing pages `-ga`, Central Coast, Wollongong…) → same path on
