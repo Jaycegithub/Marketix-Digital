@@ -106,7 +106,9 @@ Follow these rules on every page you build or edit.
   with `dev.` (never on the live domain – don't write the dev domain into that check, Better Search Replace would rewrite it).
   Custom Code **3018** pushes dataLayer events `phone_click`, `email_click` and `form_submission` (form_name, form_page,
   form_page_title – sent on /thank-you/). GTM import file for the test container: `Marketix-DEV-GTM-import.json`.
-- **2911** site-wide schema (Corporation/LocalBusiness/FAQ) and **2912** homepage schema – copied verbatim from live.
+- **2911** site-wide schema (Corporation + LocalBusiness; the FAQPage block was removed Dec 4, copy in `qa/schema-sitewide-2911.html`)
+  and **2912** homepage schema. Schema logo = `/wp-content/uploads/2026/09/marketix-digital-logo.svg` (same as Rank Math's
+  Organization/publisher logo); the old `marketix-schema-logo.png` is no longer used in any schema.
 - **2914** homepage hero image preload (update it if the hero image changes). **2915** accessibility fixes (tap targets,
   loop list roles, menu-icon label, screen-reader text on "Read More").
 - Elementor performance settings on: local Google Fonts, optimized image loading, lazy-load background images.
@@ -235,4 +237,4 @@ Follow these rules on every page you build or edit.
   set and **cropped** in Customize → Site Identity → Site Icon, so WordPress generates `cropped-…-32x32/180/192/270` files.
   An exactly 512×512 image (or setting `site_icon` via REST) skips the crop, and the tags then point at 150/300px files labelled 32/192. Google needs a **square** icon ≥48px – the old 158×135
   `favicon-updated.png` (37) was ignored, so search results kept the old site's icon.
-- Schema logo now lives in the media library (ID 2995), not on the old site's /mt-content/ path.
+- Schema logo: `marketix-digital-logo.svg` (Dec 4; previously media 2995 `marketix-schema-logo.png`).
