@@ -41,9 +41,9 @@ host = [
  ('Backups – hosting (InMotion Backup Manager)', D, 'Automatic cloud backups every 3 days of the home directory (all files) and MySQL databases. Latest: 3 Dec 2026 7 PM and 30 Nov 2026 6 PM.', 'Fig. 17'),
  ('Backups – WordPress (UpdraftPlus)', 'TO DO', 'One manual backup (4 Dec 2026 12:27 – database, plugins, themes, uploads). Schedule is <b>Manual</b> and there is <b>no remote storage</b>. Set Files = Weekly, Database = Daily, keep 4 / 14, remote storage = Google Drive (needs the client’s Google login).', 'Fig. 21'),
  ('Backup of the old MotoCMS website', 'DONE – copy off-server recommended', '<code>public_html.zip</code> (6.48 GB, 11 Nov 2026) in the home directory and the <code>marke359_motocms</code> database still exist on the server; the static copy is at old.marketixdigital.com.au. Download the zip + a database export and store them off the server (e.g. Google Drive).', ''),
- ('Domains / document roots', D, 'marketixdigital.com.au → /wordpress-marketix · dev. → redirects to the live site · old. → /old.marketixdigital.com.au (old-site copy, noindex) · new.marketixdigital.com.au → /wordpress-marketix (see fix below).', 'Fig. 18'),
+ ('Domains / document roots', D, 'marketixdigital.com.au → /wordpress-marketix · dev. → redirects to the live site · old. → /old.marketixdigital.com.au (old-site copy, noindex) · new.marketixdigital.com.au → 301 redirect to the main domain (fixed today).', 'Fig. 18'),
  ('WordPress users', 'TO CONFIRM', '4 administrators: marketixdigital (Shoaib Mughal), henzon@…, shoaib@… and <b>new-user</b> (registered 10 Nov 2026, 0 posts). Confirm who uses new-user; delete it (assign content to marketixdigital) if not needed.', ''),
- ('Site Health / updates', 'DONE – 1 update', 'WordPress 7.1.5 current. WPCode Lite 2.4.2 → 2.4.3 available (auto-update scheduled). Site Health suggestions: enable OPcache, persistent object cache (optional on shared hosting). WP_DEBUG off. No cron jobs in cPanel.', ''),
+ ('Site Health / updates', 'DONE – 1 update', 'WordPress 7.1.5 current. WPCode Lite 2.4.2 → 2.4.3 available (auto-update scheduled). Site Health suggestions: enable OPcache (to be enabled by InMotion – MultiPHP), persistent object cache (optional on shared hosting). WP_DEBUG off. No cron jobs in cPanel.', ''),
 ]
 
 launch = [
@@ -75,13 +75,14 @@ launch = [
 ]
 
 fixed = [
+ 'new.marketixdigital.com.au served a full copy of the site – now 301-redirects to the same page on marketixdigital.com.au (.htaccess rule, verified).',
+ 'Alt text added in the Media Library now shows on the front end: caches rebuilt and 7 articles whose image tags still had the old/empty alt text updated (all 4,410 images re-checked).',
  'Google “Follow on Google” script loaded twice on all 81 Insights articles (JavaScript error) – duplicate removed from the article template.',
  'Menu parents “Our Services”, “Insights” and “Tools” had no link target (Accessibility 95 / SEO 92 on every page) – fixed; Lighthouse now Accessibility 100 / SEO 100.',
  '3 article featured images were 1.6–2 MB PNGs – converted to WebP (59–107 KB); 5 images inside the “Organic Enquiries” article converted too.',
  'Elementor CSS cache rebuilt; all 127 page stylesheets confirmed loading.',
 ]
 notes = [
- '<b>To fix:</b> new.marketixdigital.com.au serves a full copy of the site (e.g. new.marketixdigital.com.au/about/ returns 200; its canonical tag points to the main domain, so Google should not index it). Add a 301 redirect for the new. host in .htaccess (rule supplied separately) or remove the new. subdomain in cPanel → Domains.',
  '“International SEO Agency” button on the homepage and 8 city pages has no link because the International SEO page has not been built yet – link it once the page exists.',
  'GoodReviews widget (loaded via GTM) shows a harmless JavaScript error on some tablet/mobile pages – third-party script; can be limited in GTM to the pages that show reviews.',
  '“$xx,xxx” text on “How to build a business case for SEO” is intentional example text in the article, not a placeholder.',
