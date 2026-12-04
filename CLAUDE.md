@@ -153,6 +153,10 @@ Follow these rules on every page you build or edit.
   A full purge makes WP-Optimize re-preload every page within ~1 min – that burst plus other traffic hit InMotion's process
   limit once (508, Nov 27), so avoid unnecessary full purges. Cloudflare serves HTML uncached (`cf-cache-status: DYNAMIC`).
   InMotion ModSecurity blocks WPCode saves containing `$GLOBALS`/`is_callable(array(…))` – keep snippets plain.
+- **Server load (InMotion shared limits):** never run two crawlers at once (Screaming Frog + scripts) or crawl right after a
+  full cache purge – Dec 4 a Screaming Frog crawl + an audit script + WP-Optimize's re-preload pushed cached pages to 2–7s,
+  gave Screaming Frog "Connection Timeout" and 5xx errors on Elementor saves; with one crawler stopped pages were back to
+  0.4s. Crawl with Screaming Frog at 1–2 threads / ~2 URLs/s and exclude `/cdn-cgi/` (Cloudflare email-protection links).
 - Form leads go to **hello@marketix.info** (form templates 1176, 1178, 782, 2903, 2906, 2908), with two internal addresses in
   BCC (Email action → BCC; keep them when editing forms). Every form's actions are
   email + save-to-database + **redirect to `/thank-you/`** (page 3012, noindex, copied from live). Tracking tags load
