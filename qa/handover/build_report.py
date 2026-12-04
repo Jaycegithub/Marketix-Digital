@@ -30,21 +30,29 @@ perf = [
   'Fixed today: Google’s “Follow on Google” script loaded twice on all 81 articles (caused a JavaScript error) – now loads once.', ''),
  ('Mobile page load performance', 'Acceptable – confirm with PageSpeed Insights',
   'Mobile Lighthouse performance 67–82 on key pages (articles 65), Accessibility 100, Best Practices 96–100, SEO 100. Cached HTML is returned in 0.33–0.52 s. No layout shift on mobile.', 'Fig. 9, 11'),
- ('Server error logs, PHP warnings, fatal errors', 'DONE (site level) – server log TO CONFIRM',
-  'WordPress debug mode is off. No PHP warnings, notices, fatal errors or debug output visible on any of the 188 pages (checked at 3 screen sizes). WPCode error log empty, no snippet errors. Rank Math 404 log empty. '
-  'Server-level PHP error log can only be read in cPanel → Metrics → Errors (and File Manager → error_log) – please check it.', ''),
- ('Website can handle normal production traffic', D,
-  'Cloudflare CDN in front, WP-Optimize page cache with preload, PHP memory 768 MB. Cached pages respond in 0.33–0.52 s (uncached 1.8 s). '
-  'Note: InMotion shared hosting has process limits – they were reached twice when the whole cache was purged during heavy crawling (Nov 27, Dec 4). Cache purging is now targeted to avoid this. Monitor cPanel → Resource Usage; upgrade the plan if traffic grows significantly.', ''),
+ ('Server error logs, PHP warnings, fatal errors', D,
+  'cPanel → Errors (3 Dec): <b>0</b> PHP fatal errors, warnings or notices, 0 ModSecurity blocks. The 22 entries are refused requests for protected folders/files (bots scanning <code>wp-includes</code>, <code>.htaccess</code>, etc. – correctly blocked) and 3 missing files on other domains. No PHP <code>error_log</code> file exists in /wordpress-marketix. WordPress debug off; nothing visible on any page; WPCode error log empty.', 'Fig. 15'),
+ ('Website can handle normal production traffic', 'DONE – hosting limits need attention',
+  'Visitors get cached pages in 0.33–0.52 s through Cloudflare + WP-Optimize. <b>However</b>, cPanel Resource Usage shows the hosting account (all sites on it) hit its CPU and memory limits in the last 24 h, with entry-process limit faults on several days in November (peak 19 Nov). The peaks match heavy build/QA crawling days and full cache re-preloads; normal visitor traffic is served from cache. '
+  '<b>Recommended:</b> enable PHP OPcache (cPanel → Select PHP Version → Extensions, or ask InMotion), avoid running crawlers at the same time, and ask InMotion to review the account’s limits / suggest a plan upgrade if the faults continue after QA is finished.', 'Fig. 16'),
+]
+
+host = [
+ ('Backups – hosting (InMotion Backup Manager)', D, 'Automatic cloud backups every 3 days of the home directory (all files) and MySQL databases. Latest: 3 Dec 2026 7 PM and 30 Nov 2026 6 PM.', 'Fig. 17'),
+ ('Backups – WordPress (UpdraftPlus)', 'TO DO', 'One manual backup (4 Dec 2026 12:27 – database, plugins, themes, uploads). Schedule is <b>Manual</b> and there is <b>no remote storage</b>. Set Files = Weekly, Database = Daily, keep 4 / 14, remote storage = Google Drive (needs the client’s Google login).', 'Fig. 21'),
+ ('Backup of the old MotoCMS website', 'DONE – copy off-server recommended', '<code>public_html.zip</code> (6.48 GB, 11 Nov 2026) in the home directory and the <code>marke359_motocms</code> database still exist on the server; the static copy is at old.marketixdigital.com.au. Download the zip + a database export and store them off the server (e.g. Google Drive).', ''),
+ ('Domains / document roots', D, 'marketixdigital.com.au → /wordpress-marketix · dev. → redirects to the live site · old. → /old.marketixdigital.com.au (old-site copy, noindex) · new.marketixdigital.com.au → /wordpress-marketix (see fix below).', 'Fig. 18'),
+ ('WordPress users', 'TO CONFIRM', '4 administrators: marketixdigital (Shoaib Mughal), henzon@…, shoaib@… and <b>new-user</b> (registered 10 Nov 2026, 0 posts). Confirm who uses new-user; delete it (assign content to marketixdigital) if not needed.', ''),
+ ('Site Health / updates', 'DONE – 1 update', 'WordPress 7.1.5 current. WPCode Lite 2.4.2 → 2.4.3 available (auto-update scheduled). Site Health suggestions: enable OPcache, persistent object cache (optional on shared hosting). WP_DEBUG off. No cron jobs in cPanel.', ''),
 ]
 
 launch = [
  ('Deploy WordPress to the correct production environment', D,
-  'WordPress is live on https://marketixdigital.com.au (InMotion, behind Cloudflare). WordPress Address and Site Address = https://marketixdigital.com.au; environment type = production.', 'Fig. 1–3'),
+  'WordPress is live on https://marketixdigital.com.au (InMotion, behind Cloudflare), document root <code>/home/marke359/wordpress-marketix</code>, PHP 8.3. WordPress Address and Site Address = https://marketixdigital.com.au; environment type = production.', 'Fig. 1–3, 18'),
  ('Production website loads correctly over HTTPS', D,
-  'All http:// and www addresses 301 to https://marketixdigital.com.au (inner pages keep their path). HSTS on (1 year). No mixed content found. SSL grade: please add the SSL Labs result (ssllabs.com/ssltest).', 'Fig. 5'),
+  'All http:// and www addresses 301 to https://marketixdigital.com.au (inner pages keep their path). HSTS on (1 year). No mixed content found. Server certificate: AutoSSL (Let’s Encrypt), valid for marketixdigital.com.au and www, expires 10 Feb 2027, auto-renews. Visitors see Cloudflare’s edge certificate.', 'Fig. 5, 19'),
  ('Remove staging-only indexation restrictions', D,
-  '“Discourage search engines” = No. robots.txt allows crawling. All 185 public pages have <i>index, follow</i>. Only the 3 thank-you pages are noindex, by design. The staging site (dev.) redirects to live.', 'Fig. 6–7'),
+  '“Discourage search engines” = No (Fig. 20). robots.txt allows crawling. All 185 public pages have <i>index, follow</i>. Only the 3 thank-you pages are noindex, by design. The staging site (dev.) redirects to live.', 'Fig. 6–7'),
  ('Test navigation, forms, CTAs and tracking on the live domain', 'DONE – email delivery TO CONFIRM',
   'Header (36 links) and footer (23 links) all load; mobile menu opens and works. 149 form instances across the site – all have a submit button, spam protection (Turnstile, honeypot, hidden page field) and redirect to /thank-you/; real enquiries were received on 1–2 Dec. '
   'Every page links to the Investment Briefing (1,727 links) and Search Intelligence page (947 links) – all load. GA4, GTM, Google Ads, Bing and Meta tags fire on the live site. '
@@ -59,7 +67,7 @@ launch = [
   'Search Console → Sitemaps → add <code>sitemap_index.xml</code> → Submit (screenshot the “Success” status). Rank Math is not connected to Search Console, so this must be done in GSC.', ''),
  ('Verify GA4 and Google Ads tracking on the live website', 'DONE – DebugView test TO CONFIRM',
   'GA4 G-FDJ8VGTY39 (1 page view per page, no duplicates), GTM-WNVB8TQ, Google Ads AW-752796341 (conversion linker cookie set), Bing UET and Meta Pixel all fire. phone_click / email_click / form_submission events are sent to GA4. Please run one GTM Preview + GA4 DebugView test with a real form submission and confirm Google Ads → Goals → Conversions shows “Recording conversions”.', ''),
- ('Check server logs and investigate major errors', 'DONE (site level) – server log TO CONFIRM', 'See “Server error logs” above. No site errors found.', ''),
+ ('Check server logs and investigate major errors', D, 'cPanel error log checked – no PHP errors; only blocked bot requests. Resource-limit faults noted under “normal production traffic”.', 'Fig. 15–16'),
  ('Repeat key technical SEO and tracking checks during the first 24–72 hours', 'Scripts ready',
   'All checks used today are saved and can be re-run (full crawl, 3-screen layout check, canonical/robots/sitemap, tracking requests). Recommended: re-run at +24 h and +72 h after any major change.', ''),
  ('Monitor Search Console coverage, crawling and organic landing pages', T,
@@ -73,12 +81,14 @@ fixed = [
  'Elementor CSS cache rebuilt; all 127 page stylesheets confirmed loading.',
 ]
 notes = [
+ '<b>To fix:</b> new.marketixdigital.com.au serves a full copy of the site (e.g. new.marketixdigital.com.au/about/ returns 200; its canonical tag points to the main domain, so Google should not index it). Add a 301 redirect for the new. host in .htaccess (rule supplied separately) or remove the new. subdomain in cPanel → Domains.',
  '“International SEO Agency” button on the homepage and 8 city pages has no link because the International SEO page has not been built yet – link it once the page exists.',
  'GoodReviews widget (loaded via GTM) shows a harmless JavaScript error on some tablet/mobile pages – third-party script; can be limited in GTM to the pages that show reviews.',
  '“$xx,xxx” text on “How to build a business case for SEO” is intentional example text in the article, not a placeholder.',
  'Google Ads remarketing page view is sent twice per page (audience lists only, not conversions) – optional GTM clean-up.',
 ]
 
+Z = '/tmp/claude-0/-home-user-Marketix-Digital/11ecfe0b-7dc4-58e1-b6b3-f632aaff687c/scratchpad/qa_shots_zip/shots/'
 figs = [
  ('s-home-desktop.png', 'Fig. 1 – Live homepage, desktop (1440px)', 900),
  ('s-home-tablet.png', 'Fig. 2 – Live homepage, tablet (768px)', 420),
@@ -94,6 +104,13 @@ figs = [
  ('s-investment-briefing.png', 'Fig. 12 – Investment Briefing page (CTA target)', 900),
  ('s-search-intelligence.png', 'Fig. 13 – Search Intelligence & Advisory page (CTA target)', 900),
  ('s-404.png', 'Fig. 14 – 404 page for unknown URLs', 900),
+ (Z+'01-error-log.jpg', 'Fig. 15 – cPanel error log (no PHP errors)', 900),
+ (Z+'03b-resource-30day-charts.jpg', 'Fig. 16 – cPanel resource usage, last 30 days', 900),
+ (Z+'04a-backup-manager-files.jpg', 'Fig. 17 – InMotion Backup Manager (automatic backups)', 900),
+ (Z+'05a-domains.jpg', 'Fig. 18 – cPanel Domains / document roots', 900),
+ (Z+'06a-ssl-apex.jpg', 'Fig. 19 – SSL certificate status', 900),
+ (Z+'12-reading-settings.jpg', 'Fig. 20 – Search engine visibility not discouraged', 900),
+ (Z+'09b-updraftplus-settings.jpg', 'Fig. 21 – UpdraftPlus settings (manual schedule, no remote storage)', 900),
 ]
 
 def table(rows):
@@ -134,9 +151,10 @@ figcaption{{color:var(--mut);font-size:12px;margin-top:4px}} .grid{{display:flex
 <h3>Lighthouse lab results (after today’s fixes)</h3>{lht}
 <p class="sub">Lab test from our test machine (no HTTP/2 through its proxy, so mobile times are on the slow side). Use PageSpeed Insights / Search Console Core Web Vitals for Google’s official field data.</p>
 <h2>2. Launch and post-launch checks</h2>{table(launch)}
-<h2>3. Issues fixed today</h2><ul>{''.join(f'<li>{html.escape(x)}</li>' for x in fixed)}</ul>
-<h2>4. Notes (no action needed now)</h2><ul>{''.join(f'<li>{html.escape(x)}</li>' for x in notes)}</ul>
-<h2>5. Screenshots</h2>
+<h2>3. Hosting checks (cPanel &amp; WordPress admin)</h2>{table(host)}
+<h2>4. Issues fixed today</h2><ul>{''.join(f'<li>{html.escape(x)}</li>' for x in fixed)}</ul>
+<h2>5. Notes (no action needed now)</h2><ul>{''.join(f'<li>{x}</li>' for x in notes)}</ul>
+<h2>6. Screenshots</h2>
 {''.join(f'<figure><img src="{img(f, w)}" alt="{html.escape(c)}" style="max-width:{w}px"><figcaption>{html.escape(c)}</figcaption></figure>' for f, c, w in figs)}
 </main></body></html>'''
 open('launch-qa-report.html', 'w').write(doc)

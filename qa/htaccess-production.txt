@@ -45,7 +45,7 @@ RewriteCond %{HTTP_HOST} ^(www\.)?marketix\.info$ [NC]
 RewriteRule ^(.*)$ https://marketixdigital.com.au/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^(www\.)?virtualcoworker\.net$ [NC]
 RewriteRule ^(.*)$ https://virtualcoworker.com/$1 [R=301,L]
-RewriteCond %{HTTP_HOST} ^www\.marketixdigital\.com\.au$ [NC]
+RewriteCond %{HTTP_HOST} ^(www|new)\.marketixdigital\.com\.au$ [NC]
 RewriteRule ^(.*)$ https://marketixdigital.com.au/$1 [R=301,L]
 </IfModule>
 # END Other domains and www
