@@ -160,6 +160,11 @@ Follow these rules on every page you build or edit.
   purge Cloudflare (Caching → Configuration → Purge Everything)** or visitors see old HTML for up to 2h. Requests from this
   session carry the proxy's Authorization header, so they always show `cf-cache-status: BYPASS` – verify HIT in a normal browser.
   InMotion ModSecurity blocks WPCode saves containing `$GLOBALS`/`is_callable(array(…))` – keep snippets plain.
+- **Wordfence (free, 9.2.1, installed Dec 10 via REST):** settings can only be changed in wp-admin (its REST config needs
+  Wordfence Central). Required: IP detection = Cloudflare `CF-Connecting-IP` (otherwise it sees/blocks Cloudflare IPs),
+  **keep "Disable WordPress application passwords" OFF** (this project's REST access uses an app password), low-resource
+  scanning on, Live Traffic = security-only. If the WAF blocks a REST save of Elementor data, allowlist it in
+  Firewall → Allowlisted URLs rather than turning the firewall off.
 - **Server load (InMotion shared limits):** never run two crawlers at once (Screaming Frog + scripts) or crawl right after a
   full cache purge – Dec 4 a Screaming Frog crawl + an audit script + WP-Optimize's re-preload pushed cached pages to 2–7s,
   gave Screaming Frog "Connection Timeout" and 5xx errors on Elementor saves; with one crawler stopped pages were back to
