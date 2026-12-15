@@ -1,0 +1,34 @@
+<script>
+/* Form ID helper (Dec 15 audit, A1). The WPCode snippet "Audit Fixes (Dec 15)" makes form field IDs unique
+   (form-field-<name>-<widgetId>). Elementor looks up "#form-field-<name>" to show server-side field errors, so this
+   helper places those error messages next to the right field instead. */
+(function () {
+  function init() {
+    if (!window.jQuery) { return; }
+    jQuery(document).ajaxComplete(function (e, xhr, settings) {
+      try {
+        var data = settings && settings.data;
+        var isForm = data && (typeof data.get === 'function' ? data.get('action') === 'elementor_pro_forms_send_form' : String(data).indexOf('elementor_pro_forms_send_form') > -1);
+        if (!isForm) { return; }
+        var res = xhr.responseJSON;
+        if (!res || res.success || !res.data || !res.data.errors) { return; }
+        var formId = typeof data.get === 'function' ? data.get('form_id') : null;
+        jQuery('form.elementor-form').each(function () {
+          var form = jQuery(this);
+          if (formId && String(form.find('input[name="form_id"]').val()) !== String(formId)) { return; }
+          jQuery.each(res.data.errors, function (key, msg) {
+            var field = form.find('[id^="form-field-' + key + '-"]').first();
+            if (!field.length) { return; }
+            var group = field.closest('.elementor-field-group');
+            if (group.find('.elementor-message-danger').length) { return; }
+            group.addClass('elementor-error').append(
+              jQuery('<span class="elementor-message elementor-message-danger elementor-help-inline elementor-form-help-inline" role="alert"></span>').text(msg)
+            );
+          });
+        });
+      } catch (err) {}
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
