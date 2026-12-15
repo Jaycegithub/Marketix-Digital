@@ -165,6 +165,13 @@ Follow these rules on every page you build or edit.
   **keep "Disable WordPress application passwords" OFF** (this project's REST access uses an app password), low-resource
   scanning on, Live Traffic = security-only. If the WAF blocks a REST save of Elementor data, allowlist it in
   Firewall → Allowlisted URLs rather than turning the firewall off.
+- **Dec 15 audit fixes:** WPCode PHP "Audit Fixes (Dec 15)" (copy `qa/wpcode-audit-fixes-dec15.php`) suffixes every form field
+  ID with the form widget ID (two forms on a page no longer share IDs; Custom Code **4291** "Form ID helper" re-attaches Elementor's
+  server-side field errors), self-canonicals /insights/page/N/, 301s posts requested outside /insights/, og:locale en_AU.
+  Forms 1176 + 1178 have a hidden field `request` (shown in lead + confirmation emails); Custom Code 3018 fills it from
+  `?request=<text>` and shows "Your request: …" above the form – the 12 case-study/report CTAs link to the briefing page with it.
+  Forms inside Template widgets are cached by Elementor: after changing a form template or render filter, clear Elementor's
+  cache and run `regen.py` (full), then purge WP-Optimize + Cloudflare. Admin email = hello@marketix.info. Uncategorized is noindex.
 - **Server load (InMotion shared limits):** never run two crawlers at once (Screaming Frog + scripts) or crawl right after a
   full cache purge – Dec 4 a Screaming Frog crawl + an audit script + WP-Optimize's re-preload pushed cached pages to 2–7s,
   gave Screaming Frog "Connection Timeout" and 5xx errors on Elementor saves; with one crawler stopped pages were back to
