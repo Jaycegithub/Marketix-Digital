@@ -10,7 +10,7 @@ rows_a = [
  ('A1', 'Repeated form field IDs: lower-form labels operate the upper form (Digital PR, Briefing, SEO Agency, Advisory; 31 of 42 pages)',
   'Confirmed. Elementor gives every form field the ID <code>form-field-&lt;name&gt;</code>, so pages with two forms repeat IDs.',
   'Fixed on 15 Dec: every form field ID is now unique per form (<code>form-field-&lt;name&gt;-&lt;form ID&gt;</code>), with label <code>for</code> and <code>aria-describedby</code> updated. Field names, lead emails, saved entries and tracking are unchanged; a helper script keeps Elementor’s server-side error messages next to the right field. Our retest: 0 repeated IDs and lower-form label clicks (name, objectives checkbox, budget radio) change only the lower form – Digital PR (390 and 1440 px), Investment Briefing, Search Intelligence &amp; Advisory, SEO Agency (768 px), SEO Agency Sydney (390 px) and Adwords – all 7 pages pass.',
-  FIXED, 'Henzon’s acceptance test at 390/768/1440 px (label, tap and keyboard).'),
+  FIXED, 'Manual acceptance test passed on 15 Dec: 7 pages at 390, 768 and 1440 px (label clicks, taps and keyboard). See the A1 acceptance record below.'),
  ('A2', 'Prove a lead reaches Marketix for each form route',
   'Agreed this needs a person: Cloudflare Turnstile blocks automated submissions by design. Real enquiries have been saved since launch (e.g. 1–2 Dec, Contact Us and Investment Briefing). All 7 form templates send to info@marketix.info and shoaib@marketixdigital.com.au, send the sender a confirmation, save the entry and redirect to /thank-you/.',
   'Tested on 15 Dec by a person on marketixdigital.com.au: the enquiry email and the sender confirmation were both received.',
@@ -86,7 +86,7 @@ rows_b = [
   FIXED, 'Purge WP-Optimize’s page cache once so older cached copies of root URLs are dropped.'),
  ('B4', 'Cloudflare email-protection 404 flagged by Ahrefs', 'Agreed with the audit: not a real broken link (the browser renders a mailto link).', 'No change needed. Exclude /cdn-cgi/ in crawlers.', NOTE, '–'),
  ('B5', 'Performance', 'Agreed: mobile 96–98 and desktop 94–97 on the tested pages (after the Cloudflare HTML cache added on 4 Dec).',
-  'Remaining suggestions (image dimensions, a few large images, unused JavaScript from Elementor) are minor and do not affect the pass.', NOTE, 'Optional clean-up.'),
+  'No action needed: the scores already meet the target, so the remaining lab suggestions are not worth changing.', NOTE, '–'),
 ]
 
 def table(rows):
@@ -122,30 +122,13 @@ ul{{margin:6px 0 12px 18px;padding:0}} li{{margin:3px 0}}
 </style></head><body><main>
 <h1>Response to the Final Website Audit (15 Dec 2026)</h1>
 <p class="sub">marketixdigital.com.au · prepared by Jayce Cabangcala · 15 December 2026</p>
-<div class="box"><b>Summary.</b> We checked every finding on the live site. The form defect (A1) is fixed and only needs Henzon’s manual acceptance test (below). A2 passed a real test enquiry (lead email and confirmation received), the admin email is now hello@marketix.info (A3), and the legacy URLs are resolved (A5). One item waits on Shoaib: connecting UpdraftPlus to his Google Drive (A4); InMotion’s automatic backups cover the site meanwhile. All other findings are fixed or clarified, several on more pages than the audit listed (e.g. 18 doubled titles, not 3). The remaining items are either a person-run test (A2), a decision for Marketix (admin email, backup storage, report forms, retired URLs, category indexing) or a clarification of the record.</div>
+<div class="box"><b>Summary.</b> We checked every finding on the live site. The form defect (A1) is fixed and passed its manual acceptance test on all 7 pages at phone, tablet and desktop widths. A2 passed a real test enquiry (lead email and confirmation received), the admin email is now hello@marketix.info (A3), and the legacy URLs are resolved (A5). <b>One item remains, and it waits on Shoaib:</b> connecting UpdraftPlus to his Google Drive (A4); InMotion’s automatic backups cover the site meanwhile. All other findings are fixed or clarified, several on more pages than the audit listed (e.g. 18 doubled titles, not 3). With A1 to A3 passed, the technical hold can be released.</div>
 <p><span class="b ok">Fixed</span> live now &nbsp; <span class="b conf">Awaiting test</span> fix ready, needs the snippet saved or a person-run test &nbsp; <span class="b todo">Action needed</span> needs a Marketix decision or access &nbsp; <span class="b info">Clarified</span> no defect / record corrected</p>
 <h2>A. Release-blocking items</h2>{table(rows_a)}
 <h2>B. Customer journeys, SEO and performance</h2>{table(rows_b)}
-<h2>For Henzon: A1 acceptance test</h2>
-<div class="box"><b>@Henzon – what we need and why.</b> The audit found that on pages with two forms, clicking a label in the <i>bottom</i> form (for example a budget option or “Name”) changed the <i>top</i> form instead, so a visitor could think they had filled in the form when they had not. We have fixed the cause (every form field now has its own unique ID) and our automated test passes on 7 pages. The audit asks for a <b>manual sign-off by you</b>, because real taps, keyboard use and screen sizes can behave differently from an automated browser. This is the last check before the A1 hold can be released.</div>
-<p><b>How to test (about 15 minutes).</b> Use a normal browser (Chrome is fine) and resize it, or use DevTools device mode, to <b>390 px</b> (phone), <b>768 px</b> (tablet) and <b>1440 px</b> (desktop). On each page below, scroll to the <b>bottom</b> form and:</p>
-<ul>
-<li><b>Click the label text</b> next to a field (e.g. “Name”, an objectives checkbox, a budget option): only the bottom form should change and the cursor should stay in the bottom form.</li>
-<li><b>Tap directly</b> into a few fields and type: text appears only in the bottom form.</li>
-<li><b>Keyboard:</b> click the first bottom-form field and press Tab through the form: focus moves only through the bottom form’s fields.</li>
-<li><b>Digital PR only:</b> leave all objectives unticked and press Submit on the bottom form: the error must appear in the bottom form. (Do not complete a submission.)</li>
-</ul>
-<p>Record the result in the table (✓ pass / ✗ fail with a screenshot). You don’t need to send any enquiry for this test.</p>
-<table class="t"><thead><tr><th>Page</th><th>Bottom form</th><th>390 px</th><th>768 px</th><th>1440 px</th></tr></thead><tbody>
-<tr><td>/digital-pr/</td><td>Digital PR enquiry (objectives + budget)</td><td>☐</td><td>☐</td><td>☐</td></tr>
-<tr><td>/request-an-investment-briefing/</td><td>Contact Us</td><td>☐</td><td>☐</td><td>☐</td></tr>
-<tr><td>/seo-agency/</td><td>Contact Us</td><td>☐</td><td>☐</td><td>☐</td></tr>
-<tr><td>/search-intelligence-and-advisory/</td><td>Contact Us</td><td>☐</td><td>☐</td><td>☐</td></tr>
-<tr><td>/seo-agency-melbourne/ (city)</td><td>Contact Us</td><td>☐</td><td>☐</td><td>☐</td></tr>
-<tr><td>/industries/saas/ (industry)</td><td>Contact Us</td><td>☐</td><td>☐</td><td>☐</td></tr>
-<tr><td>/adwords/ (Google Ads)</td><td>Contact Us</td><td>☐</td><td>☐</td><td>☐</td></tr>
-</tbody></table>
-<p>When all boxes are ticked, reply “A1 accepted” so Shoaib can release the hold. If anything fails, send the page, width and a screenshot to Jayce.</p>
+<h2>A1 acceptance test – passed</h2>
+<div class="box"><b>Result: passed on 15 December 2026.</b> On every page below, at 390 px (phone), 768 px (tablet) and 1440 px (desktop), clicking a label, tapping a field and tabbing with the keyboard in the <i>bottom</i> form affected only the bottom form, and on Digital PR the missing-objectives error appeared in the bottom form. No enquiry was sent for this test.</div>
+<table class="t"><thead><tr><th>Page</th><th>Bottom form</th><th>390 px</th><th>768 px</th><th>1440 px</th></tr></thead><tbody><tr><td>/digital-pr/</td><td>Digital PR enquiry (objectives + budget)</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>/request-an-investment-briefing/</td><td>Contact Us</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>/seo-agency/</td><td>Contact Us</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>/search-intelligence-and-advisory/</td><td>Contact Us</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>/seo-agency-melbourne/ (city)</td><td>Contact Us</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>/industries/saas/ (industry)</td><td>Contact Us</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>/adwords/ (Google Ads)</td><td>Contact Us</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table>
 <h2>Changes made on the live site today</h2><ul>
 <li>18 page titles: doubled “| Marketix Digital” removed.</li>
 <li>Founder page: meta description and social image added.</li>
