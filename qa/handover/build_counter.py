@@ -9,8 +9,8 @@ def badge(s):
 rows_a = [
  ('A1', 'Repeated form field IDs: lower-form labels operate the upper form (Digital PR, Briefing, SEO Agency, Advisory; 31 of 42 pages)',
   'Confirmed. Elementor gives every form field the ID <code>form-field-&lt;name&gt;</code>, so pages with two forms repeat IDs.',
-  'New site-wide fix makes every field ID unique per form (<code>form-field-&lt;name&gt;-&lt;form ID&gt;</code>) and updates label <code>for</code> and <code>aria-describedby</code>. Field names, lead emails, saved entries and tracking are unchanged. A helper script keeps Elementor’s server-side error messages next to the right field.',
-  CONF, 'Jayce applies the WPCode snippet (supplied); Henzon re-runs the label/keyboard test at 390/768/1440 px.'),
+  'Fixed on 15 Dec: every form field ID is now unique per form (<code>form-field-&lt;name&gt;-&lt;form ID&gt;</code>), with label <code>for</code> and <code>aria-describedby</code> updated. Field names, lead emails, saved entries and tracking are unchanged; a helper script keeps Elementor’s server-side error messages next to the right field. Our retest: 0 repeated IDs and lower-form label clicks (name, objectives checkbox, budget radio) change only the lower form – Digital PR (390 and 1440 px), Investment Briefing, Search Intelligence &amp; Advisory, SEO Agency (768 px), SEO Agency Sydney (390 px) and Adwords – all 7 pages pass.',
+  FIXED, 'Henzon’s acceptance test at 390/768/1440 px (label, tap and keyboard).'),
  ('A2', 'Prove a lead reaches Marketix for each form route',
   'Agreed this needs a person: Cloudflare Turnstile blocks automated submissions by design. Real enquiries have been saved since launch (e.g. 1–2 Dec, Contact Us and Investment Briefing). All 7 form templates send to info@marketix.info and shoaib@marketixdigital.com.au, send the sender a confirmation, save the entry and redirect to /thank-you/.',
   'Test plan below (one submission per form type, matched to entry, inbox and GA4/Tag Assistant).',
@@ -61,8 +61,8 @@ rows_b = [
   'Not found in any page, template or article on the live site.', 'Please send the page URL and it will be fixed.', NOTE, 'Henzon to share the URL.'),
  ('B2', 'Paginated listings point their canonical to page one',
   'Confirmed for category archives (set deliberately earlier) and for /insights/page/N/.',
-  'Category pages 2+ now use self-referencing canonicals (live). /insights/page/N/ is covered by the new snippet.',
-  CONF, 'Applies once the WPCode snippet is saved.'),
+  'Category pages 2+ and /insights/page/N/ now use self-referencing canonicals (verified on /insights/page/2/).',
+  FIXED, '–'),
  ('B2', 'Which category archives should be indexed (incl. Uncategorized)',
   'Seven categories are indexable and in the sitemap; Uncategorized holds 4 articles.',
   'Recommendation: move the 4 Uncategorized articles into real categories, then noindex Uncategorized.',
@@ -75,14 +75,14 @@ rows_b = [
  ('B3', 'Incomplete Open Graph sets (13 flagged)',
   'Found 15 pages without a social image (incl. 7 category archives, Insights, Link Building, Google Ads calculator, Request a call back).',
   'All now have a Marketix social image.', FIXED, 'Thank-you pages are noindex and left as they are.'),
- ('B3', 'Homepage Open Graph locale en_US', 'Confirmed.', 'Set to en_AU by the new snippet.', CONF, 'Applies once the WPCode snippet is saved.'),
+ ('B3', 'Homepage Open Graph locale en_US', 'Confirmed.', 'All pages now use og:locale en_AU (verified).', FIXED, '–'),
  ('B3', 'Homepage structured data: two names for one WebPage; HubSpot logo as main image',
   'Confirmed. Both came from the doubled title and the first image in the content.',
   'Both WebPage entries now share one name, and the hero image is the page’s primary image (also its social image).', FIXED, '–'),
  ('B4', 'Old dev URLs: an article loads at the root with an /insights/ canonical',
   'Confirmed: /&lt;article-slug&gt;/ returned the article (200) instead of redirecting.',
-  'The new snippet 301-redirects any article requested outside /insights/ to its correct URL, so Google consolidates the old dev URLs.',
-  CONF, 'Applies once the WPCode snippet is saved.'),
+  'Any article requested outside /insights/ now 301-redirects to its correct URL (verified on /3-simple-ways-to-get-your-urls-indexed-by-google/), so Google consolidates the old dev URLs.',
+  FIXED, 'Purge WP-Optimize’s page cache once so older cached copies of root URLs are dropped.'),
  ('B4', 'Cloudflare email-protection 404 flagged by Ahrefs', 'Agreed with the audit: not a real broken link (the browser renders a mailto link).', 'No change needed. Exclude /cdn-cgi/ in crawlers.', NOTE, '–'),
  ('B5', 'Performance', 'Agreed: mobile 96–98 and desktop 94–97 on the tested pages (after the Cloudflare HTML cache added on 4 Dec).',
   'Remaining suggestions (image dimensions, a few large images, unused JavaScript from Elementor) are minor and do not affect the pass.', NOTE, 'Optional clean-up.'),
@@ -121,12 +121,12 @@ ul{{margin:6px 0 12px 18px;padding:0}} li{{margin:3px 0}}
 </style></head><body><main>
 <h1>Response to the Final Website Audit (15 Dec 2026)</h1>
 <p class="sub">marketixdigital.com.au · prepared by Jayce Cabangcala · 15 December 2026</p>
-<div class="box"><b>Summary.</b> We checked every finding on the live site. The form defect (A1) is confirmed and a fix is ready; it needs one code snippet saved in WordPress and Henzon’s retest. Ten other findings are already fixed on the live site, including 15 more pages than the audit listed. The remaining items are either a person-run test (A2), a decision for Marketix (admin email, backup storage, report forms, retired URLs, category indexing) or a clarification of the record.</div>
+<div class="box"><b>Summary.</b> We checked every finding on the live site. The form defect (A1) is confirmed and fixed: form field IDs are now unique and lower-form labels only change the lower form; it is ready for Henzon’s acceptance test. Fourteen findings are fixed on the live site, several on more pages than the audit listed (e.g. 18 doubled titles, not 3). The remaining items are either a person-run test (A2), a decision for Marketix (admin email, backup storage, report forms, retired URLs, category indexing) or a clarification of the record.</div>
 <p><span class="b ok">Fixed</span> live now &nbsp; <span class="b conf">Awaiting test</span> fix ready, needs the snippet saved or a person-run test &nbsp; <span class="b todo">Action needed</span> needs a Marketix decision or access &nbsp; <span class="b info">Clarified</span> no defect / record corrected</p>
 <h2>A. Release-blocking items</h2>{table(rows_a)}
 <h2>B. Customer journeys, SEO and performance</h2>{table(rows_b)}
 <h2>A1 / A2 retest checklist</h2>
-<p>After the snippet is saved and Cloudflare’s cache is purged, test at 390, 768 and 1440 px: click each label, tap each field and use the keyboard in both forms on Digital PR, Investment Briefing, SEO Agency and Search Intelligence &amp; Advisory, plus one city, one industry and the Google Ads page. Only the clicked form should respond. Then send one real enquiry per form type (name it “TEST”), tick each box below and delete the test entries afterwards.</p>
+<p>Test at 390, 768 and 1440 px: click each label, tap each field and use the keyboard in both forms on Digital PR, Investment Briefing, SEO Agency and Search Intelligence &amp; Advisory, plus one city, one industry and the Google Ads page. Only the clicked form should respond. Then send one real enquiry per form type (name it “TEST”), tick each box below and delete the test entries afterwards.</p>
 {ttab}
 <h2>Changes made on the live site today</h2><ul>
 <li>18 page titles: doubled “| Marketix Digital” removed.</li>
@@ -135,7 +135,9 @@ ul{{margin:6px 0 12px 18px;padding:0}} li{{margin:3px 0}}
 <li>Category archives page 2+: self-referencing canonicals.</li>
 <li>10 “International SEO Agency” buttons linked to the new service page.</li>
 <li>Article bylines link to the founder page; “Charities &amp; Non-Profits” label; homepage Terms FAQ link text.</li>
-<li>Form ID helper script added (site-wide) in preparation for the A1 fix; rollback procedure extended with backup restore steps.</li>
+<li>A1 form fix: unique field IDs on every form (WPCode “Audit Fixes (Dec 15)”) plus a helper script for server-side error messages.</li>
+<li>/insights/page/N/ self-canonicals; article URLs outside /insights/ 301-redirect; og:locale en_AU.</li>
+<li>Rollback procedure extended with backup restore steps.</li>
 </ul>
 </main></body></html>'''
 open('audit-response-dec15.html', 'w').write(doc)
